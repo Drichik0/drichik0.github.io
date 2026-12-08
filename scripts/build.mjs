@@ -6,8 +6,9 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const projects = JSON.parse(await readFile(resolve(root, 'content/projects.json'), 'utf8'));
 const site = 'https://drichik0.github.io/';
 const profile = 'https://github.com/Drichik0';
+const email = 'pdrich24pimentel@gmail.com';
 const areas = [
-    { slug: 'business-analysis-quality-assurance', title: 'Business Analysis & Quality Assurance', nav: 'Analysis & QA', description: 'Stakeholder needs, requirements, and what I tested.' },
+    { slug: 'business-analysis-quality-assurance', title: 'Business Analysis & Quality Assurance', nav: 'Business Analysis', description: 'Stakeholder needs, requirements, and what I tested.' },
     { slug: 'software-development', title: 'Software Development', nav: 'Development', description: 'Apps, programs, and notebooks I’ve built.' },
 ];
 const escape = (value = '') => value.replace(/[&<>"']/g, char => ({
@@ -119,9 +120,9 @@ const home = layout({
   <section class="frame about" id="about" aria-labelledby="about-title">
     <h2 id="about-title">About me</h2>
     <div>
-      <p>I’m a Computer Science student at the University of Santo Tomas. I worked on requirements and QA for UST ARCH and built BaybayinGo as an individual course project.</p>
+      <p>I’m a Computer Science student specializing in Data Science at the University of Santo Tomas. I worked on Business Analysis and Quality Assurance for UST ARCH and built BaybayinGo! as an individual course project.</p>
       <p>I’m interested in business analysis, software quality assurance, and building small tools that make a task easier to learn or complete.</p>
-      <a class="text-link" href="${profile}">Find me on GitHub</a>
+      <div class="about-links"><a class="text-link" href="mailto:${email}">${email}</a><a class="text-link" href="${profile}">Find me on GitHub</a></div>
     </div>
   </section>`,
 });
