@@ -1,0 +1,51 @@
+[
+  {
+    "slug": "ust-arch",
+    "area": "business-analysis-quality-assurance",
+    "title": "UST ARCH",
+    "subtitle": "Academic Research Coordination Hub",
+    "type": "Stakeholder project",
+    "period": "2025–2026",
+    "image": "assets/images/ust-arch.webp",
+    "imageAlt": "The UST ARCH adviser directory with faculty specializations and application statuses",
+    "summary": "A research coordination system for UST Senior High School, built around faculty matching, consultations, and final manuscript submission.",
+    "tags": ["Requirements", "Process mapping", "QA"],
+    "links": [{ "label": "Read the 15-page case study", "path": "assets/documents/ust-arch-case-study.pdf", "type": "pdf" }],
+    "facts": [
+      { "label": "My role", "value": "Business Analyst and QA" },
+      { "label": "Stakeholder", "value": "UST Senior High School" },
+      { "label": "Team", "value": "Eight students" }
+    ],
+    "sections": [
+      { "title": "How the scope changed", "text": "We kept course and grading work in Canvas. We also dropped the planned in-app ethics review and used submission bins to collect final PDFs. That changed the submission owner, file type, statuses, and tests. Ethics clearance stayed with the school’s existing process." },
+      { "title": "My contribution", "text": "I joined stakeholder planning discussions and worked with our Systems Analyst on the requirements specification. I tested sign-in, role access, and what happened when users returned to protected pages after logging out. I also made targeted dashboard updates." },
+      { "title": "One rule we tested", "text": "Groups could request overlapping consultation times. When an adviser confirmed one request, ARCH cancelled the other pending requests for the same time. A service test checked both booking states. In separate cancellation-notice tests, both participants received their respective notices on the final retest." },
+      { "title": "Project outcome", "text": "We completed ARCH before the school break. When classes resumed, the stakeholders no longer needed the application, so we discontinued it. The interface is shown with sample data." }
+    ]
+  },
+  {
+    "slug": "baybayingo",
+    "area": "software-development",
+    "title": "BaybayinGo!",
+    "subtitle": "Learning app for the Baybayin script",
+    "type": "Individual course project",
+    "image": "assets/images/baybayin-go.webp",
+    "imageAlt": "Home screen of the BaybayinGo learning application",
+    "summary": "A Flutter app for learning the Filipino Baybayin script through lessons, flashcards, and reading and writing quizzes.",
+    "tags": ["Flutter", "Dart", "Education"],
+    "links": [
+      { "label": "Open the app", "url": "https://drichik0.github.io/BaybayinGo/" },
+      { "label": "View the source", "url": "https://github.com/Drichik0/BaybayinGo" }
+    ],
+    "facts": [
+      { "label": "My role", "value": "Designer and developer" },
+      { "label": "Tools", "value": "Flutter and Dart" },
+      { "label": "Project type", "value": "Human–computer interaction course project" }
+    ],
+    "sections": [
+      { "title": "How it works", "text": "The app introduces the script and its background, then gives learners a character chart, lessons, and flashcards. Reading and writing quizzes help users practice recognition and recall." },
+      { "title": "My contribution", "text": "I built the interface and quiz logic, including a custom on-screen keyboard that lets learners enter Baybayin characters in the writing exercises. The app gives immediate feedback, so learners can see where they made a mistake." },
+      { "title": "Acknowledgements", "text": "The app uses a font by John NL Leyson and draws on workshop material by Jose Jaime Enage of Baybayin Buhayin. The project repository contains the full credits." }
+    ]
+  }
+]
