@@ -19,8 +19,7 @@
     "sections": [
       { "title": "How the scope changed", "text": "We kept course and grading work in Canvas. We also dropped the planned in-app ethics review and used submission bins to collect final PDFs. That changed the submission owner, file type, statuses, and tests. Ethics clearance stayed with the school’s existing process." },
       { "title": "My contribution", "text": "I joined stakeholder planning discussions and worked with our Systems Analyst on the requirements specification. I tested sign-in, role access, and what happened when users returned to protected pages after logging out. I also made targeted dashboard updates." },
-      { "title": "One rule we tested", "text": "Groups could request overlapping consultation times. When an adviser confirmed one request, ARCH cancelled the other pending requests for the same time. A service test checked both booking states. In separate cancellation-notice tests, both participants received their respective notices on the final retest." },
-      { "title": "Project outcome", "text": "We completed ARCH before the school break. When classes resumed, the stakeholders no longer needed the application, so we discontinued it. The interface is shown with sample data." }
+      { "title": "One rule we tested", "text": "Groups could request overlapping consultation times. When an adviser confirmed one request, ARCH cancelled the other pending requests for the same time. A service test checked both booking states. In separate cancellation-notice tests, both participants received their respective notices on the final retest." }
     ]
   },
   {

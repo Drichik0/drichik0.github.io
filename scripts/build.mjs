@@ -42,8 +42,10 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
   <header class="site-header">
     <div class="frame header-inner">
       <a class="brand" href="${prefix || './'}" aria-label="Paul Aldrich Pimentel, home"><span class="brand-mark" aria-hidden="true">PA</span><span>Paul Pimentel</span></a>
-      <nav aria-label="Main navigation">${nav}<a href="${about}">About</a></nav>
-      <a class="profile-link" href="${profile}">GitHub</a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu<span aria-hidden="true"></span></button>
+      <nav id="main-nav" aria-label="Main navigation">
+        ${nav}<a href="${about}">About</a><a class="profile-link" href="${profile}">GitHub</a>
+      </nav>
     </div>
   </header>
   <main id="main">${body}</main>
@@ -74,41 +76,20 @@ function card(project, prefix, heading = 'h3') {
     </article>`;
 }
 
-const trace = `<section class="trace-panel" aria-labelledby="trace-title" data-trace>
-  <div class="trace-top"><h2 class="label" id="trace-title">From requirement to test</h2><span class="trace-origin">UST ARCH</span></div>
-  <div class="trace-chart">
-    <canvas data-chart aria-hidden="true"></canvas>
-    <span class="node node-need">Need</span><span class="node node-rule">Rule</span>
-    <span class="node node-test">Test</span><span class="node node-result">Result</span>
-  </div>
-  <div class="trace-controls" aria-label="Choose an ARCH workflow">
-    <button type="button" aria-pressed="true" data-flow="consultations">Consultations</button>
-    <button type="button" aria-pressed="false" data-flow="matching">Matching</button>
-    <button type="button" aria-pressed="false" data-flow="manuscripts">Manuscripts</button>
-  </div>
-  <dl class="trace-readout" aria-live="polite">
-    <div><dt>Rule</dt><dd data-rule>Confirming a request closes competing requests for the same time.</dd></div>
-    <div><dt>Test result</dt><dd data-result>One request was confirmed and the overlapping request was cancelled.</dd></div>
-  </dl>
-</section>`;
-
 const home = layout({
     title: 'Paul Aldrich Pimentel | Portfolio',
     description: 'Business analysis, quality assurance, and software development work by Paul Aldrich Pimentel.',
     image: projects[0].image,
     body: `
   <section class="hero frame">
-    <div class="hero-copy">
-      <p class="label hero-label">Computer Science at UST</p>
-      <h1>Paul Aldrich<br><span>Pimentel</span></h1>
-      <p class="hero-role">Business analysis, QA, and software development.</p>
-      <p class="hero-desc">I like figuring out how a workflow should run, checking what happens at the edges, and building tools people can use.</p>
-      <div class="actions">
-        <a class="button primary" href="#work">Explore my work</a>
-        <a class="button secondary" href="business-analysis-quality-assurance/ust-arch/">Read the ARCH case study</a>
-      </div>
+    <p class="label hero-label">Computer Science at UST</p>
+    <h1>Paul Aldrich <span>Pimentel</span></h1>
+    <p class="hero-role">Business analysis, QA, and software development.</p>
+    <p class="hero-desc">I like figuring out how a workflow should run, checking what happens at the edges, and building tools people can use.</p>
+    <div class="actions">
+      <a class="button primary" href="#work">Explore my work</a>
+      <a class="button secondary" href="business-analysis-quality-assurance/ust-arch/">Read the ARCH case study</a>
     </div>
-    ${trace}
   </section>
   <section class="frame work-section" id="work" aria-labelledby="work-title">
     <div class="section-heading">
