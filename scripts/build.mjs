@@ -44,8 +44,8 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="frame header-inner">
-      <a class="brand" href="${prefix || './'}" aria-label="Paul Aldrich Pimentel, home">
-        <span class="brand-mark" aria-hidden="true"><span class="home-icon"></span></span><span>Paul Pimentel</span>
+      <a class="brand" href="${prefix || './'}" aria-label="Portfolio home">
+        <span class="brand-mark" aria-hidden="true"><span class="home-icon"></span></span><span>Portfolio</span>
       </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu<span aria-hidden="true"></span></button>
       <nav id="main-nav" aria-label="Main navigation">
