@@ -38,7 +38,7 @@
     "imageCaption": "Milestone plan from our final project documentation.",
     "summary": "I managed a seven-person team building an e-commerce data warehouse. We defined reporting measures for revenue, repeat purchases, and merchant fulfillment, then checked what the available data could support.",
     "tags": ["Delivery planning", "KPI requirements", "Data quality"],
-    "links": [{ "label": "Read the 9-page case study", "path": "assets/documents/shopzada-case-study.pdf?v=dashboards", "type": "pdf", "heading": "Full ShopZada case study", "description": "System screenshots, delivery timeline, and reporting requirements." }],
+    "links": [{ "label": "Read the 9-page case study", "path": "assets/documents/shopzada-case-study.pdf?v=revision", "type": "pdf", "heading": "Full ShopZada case study", "description": "System screenshots, delivery timeline, and reporting requirements." }],
     "facts": [
       { "label": "My role", "value": "Project Manager" },
       { "label": "Team", "value": "Seven students" },
@@ -49,8 +49,7 @@
       { "title": "Turning business questions into KPIs", "text": "I worked with our BI developer to refine three questions about revenue drivers, repeat purchases, and merchant fulfillment. We identified the measures and source tables each question needed. That gave the dashboard plan a purpose for each chart and helped us decide what to check in the warehouse design." },
       { "title": "What the fulfillment data could support", "text": "I helped review the warehouse model with our Data Architect. For merchant fulfillment, the available data supported delivery-delay reporting. To calculate cancellation and return rates, the team would need explicit status data and a way to connect it to orders. That gave us a concrete data requirement for expanding the report." },
       { "title": "Writing data-quality test cases", "text": "I wrote test cases and created synthetic inputs for missing values, duplicate records, and changes to source columns. One case specified what the pipeline should report when an input column was renamed." },
-      { "title": "What the team built", "text": "We built a pipeline that ingested source files, checked data quality, and loaded fact and dimension tables into PostgreSQL. Airflow coordinated the workflow. We demonstrated Metabase dashboards for revenue, customer behavior, and merchant fulfillment." },
-      { "title": "What I’d bring to a BA role", "text": "For each requested measure, I’d agree on its definition, confirm the source captures the events it counts, and write an acceptance check before dashboard development. For return rate, that means deciding which orders count, where we record returns, and how to verify the rate against a sample." }
+      { "title": "What the team built", "text": "We built a pipeline that ingested source files, checked data quality, and loaded fact and dimension tables into PostgreSQL. Airflow coordinated the workflow. We demonstrated Metabase dashboards for revenue, customer behavior, and merchant fulfillment." }
     ]
   },
   {
@@ -64,19 +63,18 @@
     "image": "assets/images/forest-loss-malaria-coverage.webp",
     "imageAlt": "Course presentation slide showing that 51.5% of global country-years lacked a malaria rate, compared with 6.25% in Sub-Saharan Africa",
     "imageCaption": "Malaria data coverage slide from our final course presentation.",
-    "summary": "I contributed to our research manuscript and presented how we prepared the data, why we looked more closely at Sub-Saharan Africa, and what the findings could support.",
-    "tags": ["Data coverage", "Research writing", "Presentation"],
-    "links": [{ "label": "Read the 3-page case study", "path": "assets/documents/forest-loss-and-malaria-case-study.pdf", "type": "pdf", "heading": "Full Forest Loss and Malaria case study", "description": "Screenshots from the final presentation and Tableau dashboard, plus an excerpt from the group manuscript." }],
+    "summary": "A team study of how forest loss and reported malaria incidence varied across countries, with a closer look at Sub-Saharan Africa.",
+    "tags": ["Data coverage", "Research writing", "Data interpretation"],
+    "links": [{ "label": "Read the 3-page case study", "path": "assets/documents/forest-loss-and-malaria-case-study.pdf?v=revision", "type": "pdf", "heading": "Full Forest Loss and Malaria case study", "description": "Screenshots from the final presentation and Tableau dashboard, plus an excerpt from the group manuscript." }],
     "facts": [
       { "label": "My role", "value": "Data Storytelling & Research Writing" },
-      { "label": "Team", "value": "Three students at the University of Santo Tomas" },
+      { "label": "Team", "value": "Three students" },
       { "label": "Data", "value": "World Bank indicators for 217 countries and economies, 2000–2023" }
     ],
     "sections": [
       { "title": "What we wanted to understand", "text": "We looked at how annual net forest loss and reported malaria incidence varied together across countries and over time. The team built Tableau views for planners reviewing country patterns and readers looking up reported rates." },
-      { "title": "What I contributed", "text": "I contributed to our group manuscript and took the data preparation, reporting coverage, and results section of the presentation. I explained how we joined five indicators by country and year and why an unreported malaria rate stayed blank." },
-      { "title": "Why we focused on Sub-Saharan Africa", "text": "Malaria rates were missing for 51.5% of country-years globally and 6.25% in Sub-Saharan Africa. I used that comparison to explain why we kept the global view for context and examined the better-covered region in more detail." },
-      { "title": "What I’d bring to a BA role", "text": "Before presenting a finding, I’d write down what each measure counts, which records it leaves out, and what decision it can support. Here, a country-level pattern could guide a request for local data. A district-level assessment would need its own data." }
+      { "title": "What I contributed", "text": "I contributed to the research and writing of our group manuscript." },
+      { "title": "Why we focused on Sub-Saharan Africa", "text": "Malaria rates were missing for 51.5% of country-years globally and 6.25% in Sub-Saharan Africa. We kept the global view for context and examined the region with more complete reporting in greater detail." }
     ]
   },
   {
