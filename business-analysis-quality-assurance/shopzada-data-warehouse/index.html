@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101219">
+  <meta name="description" content="I managed a seven-person team building a warehouse for e-commerce reporting. I helped define the reporting questions, check the data model against them, and plan how we would test the pipeline.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ShopZada Data Warehouse | Paul Aldrich Pimentel">
+  <meta property="og:description" content="I managed a seven-person team building a warehouse for e-commerce reporting. I helped define the reporting questions, check the data model against them, and plan how we would test the pipeline.">
+  <meta property="og:url" content="https://drichik0.github.io/business-analysis-quality-assurance/shopzada-data-warehouse/">
+  <meta property="og:image" content="https://drichik0.github.io/assets/images/shopzada-timeline.webp">
+  <link rel="canonical" href="https://drichik0.github.io/business-analysis-quality-assurance/shopzada-data-warehouse/">
+  <link rel="icon" href="../../assets/images/pa.png" type="image/png">
+  <link rel="stylesheet" href="../../assets/site.css">
+  <script defer src="../../assets/site.js"></script>
+  <title>ShopZada Data Warehouse | Paul Aldrich Pimentel</title>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="frame header-inner">
+      <a class="brand" href="../../" aria-label="Paul Aldrich Pimentel, home"><span class="brand-mark" aria-hidden="true">PA</span><span>Paul Pimentel</span></a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu<span aria-hidden="true"></span></button>
+      <nav id="main-nav" aria-label="Main navigation">
+        <a href="../../business-analysis-quality-assurance/" aria-current="page">Business Analysis</a><a href="../../software-development/">Development</a><a href="../../#about">About</a><a class="profile-link" href="https://github.com/Drichik0">GitHub</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><article class="frame project-detail">
+          <p class="breadcrumb"><a href="../../">Portfolio</a><span aria-hidden="true">/</span><a href="../">Business Analysis &amp; Quality Assurance</a></p>
+          <div class="detail-heading">
+            <div>
+              <p class="label">Data warehousing course project / 2025</p>
+              <h1>ShopZada Data Warehouse</h1>
+              <p class="detail-subtitle">Reporting requirements, delivery planning, and data quality</p>
+              <p class="page-description">I managed a seven-person team building a warehouse for e-commerce reporting. I helped define the reporting questions, check the data model against them, and plan how we would test the pipeline.</p>
+              <div class="actions"><a class="button primary" href="https://github.com/ryvxz/shopzada-data-warehouse/blob/main/docs/test_cases_quality_edge_cases.md">View the test suite</a><a class="button secondary" href="https://github.com/ryvxz/shopzada-data-warehouse">View the team repository</a></div>
+            </div>
+            <figure class="project-figure"><div class="project-media diagram-media">
+      <img src="../../assets/images/shopzada-timeline.webp" alt="Six-week milestone plan for ingestion, dimensional design, warehouse loading, testing, and dashboard work" fetchpriority="high" decoding="async">
+    </div><figcaption>Milestone plan from our final project documentation.</figcaption></figure>
+          </div>
+          <dl class="project-facts"><div><dt>My role</dt><dd>Project Manager</dd></div><div><dt>Team</dt><dd>Seven students</dd></div><div><dt>Methods and tools</dt><dd>Kimball dimensional modeling, PostgreSQL, Airflow, and Metabase</dd></div></dl>
+          <div class="detail-sections"><section><h2>Planning the work</h2><p>I led role assignment and set up our delivery checklist and shared project folder. The checklist tracked who owned ingestion, modeling, infrastructure, and reporting. When ingestion finished late, the transformation team had its logic sketched out. The next step was to align those scripts with the staging output.</p></section><section><h2>Turning business questions into KPIs</h2><p>I worked with our BI developer to refine three questions about revenue drivers, repeat purchases, and merchant fulfillment. We identified the measures and source tables each question needed. That gave the dashboard plan a purpose for each chart and helped us decide what to check in the warehouse design.</p></section><section><h2>Checking what the model could answer</h2><p>I reviewed the proposed fact and dimension tables with our Data Architect. For revenue by product, we checked that each sales record represented one line item in an order and could be linked to its product. We could use delivery-delay data for fulfillment reporting. Adding cancellation and return rates would require bringing explicit status data into staging.</p></section><section><h2>Planning data-quality checks</h2><p>I added test cases and a generator for synthetic inputs covering missing values, duplicate records, and changes to source columns. For example, renaming a source column gave us a case for checking whether a schema change would be detected before it reached reporting.</p></section><section><h2>What the team built</h2><p>We built a pipeline that ingested source files, checked data quality, and loaded fact and dimension tables into PostgreSQL. Airflow coordinated the workflow. We prepared SQL queries and dashboard mockups for the revenue, customer, and fulfillment questions.</p></section><section><h2>What I’d bring to a BA role</h2><p>I’d carry forward the link between the question, the data, and the acceptance check. For a metric like return rate, I’d agree on the definition, confirm that the source captures returns, and document how to verify the calculation before putting it on a dashboard.</p></section></div>
+          </article></main>
+  <footer class="site-footer"><div class="frame footer-inner"><span>Paul Aldrich Pimentel</span><a href="https://github.com/Drichik0">GitHub profile</a></div></footer>
+</body>
+</html>

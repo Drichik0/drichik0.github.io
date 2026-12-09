@@ -116,6 +116,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
     radial-gradient(ellipse at center, #42534e, #232c30 69%);
 }
 .mobile-media img { min-height: 0; height: 100%; max-width: 88%; width: auto; object-fit: contain; border: 1px solid #99a398; border-radius: 8px; box-shadow: 0 15px 26px #1012169e; }
+.diagram-media { background: #062a1c; padding: .7rem; }
+.diagram-media img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
 .card-content { flex: 1; padding: 1.38rem 1.4rem 1.45rem; }
 .card-label { margin-bottom: .38rem; color: var(--violet); }
 .card-content :is(h2, h3) { font-size: 2rem; letter-spacing: -.045em; }
@@ -144,6 +146,9 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .detail-heading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: clamp(1rem, 4vw, 3rem); }
 .detail-heading .label { color: var(--accent); }
 .detail-heading .project-media { border: 1px solid var(--line); border-radius: 10px; }
+.project-figure { min-width: 0; margin: 0; }
+.project-figure .diagram-media { aspect-ratio: 4 / 3; }
+.project-figure figcaption { margin-top: .5rem; color: var(--muted); font-size: .83rem; }
 .detail-subtitle { font-family: var(--display); font-size: clamp(1.2rem, 3vw, 1.75rem); color: var(--violet); line-height: 1.25; margin: .6rem 0 0; }
 .project-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 2.2rem 0 0; padding: 1rem 0; border-block: 1px solid var(--line); }
 .project-facts dt { font: 500 .82rem/1.5 var(--mono); color: var(--violet); }

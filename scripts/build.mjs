@@ -57,9 +57,13 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
 
 function preview(project, prefix, eager = false) {
     if (!project.image) return '';
-    return `<div class="project-media ${project.area === areas[1].slug ? 'mobile-media' : 'desktop-media'}">
+    const mediaLayout = project.imageLayout ?? (project.area === areas[1].slug ? 'mobile' : 'desktop');
+    const media = `<div class="project-media ${escape(mediaLayout)}-media">
       <img src="${prefix}${escape(project.image)}" alt="${escape(project.imageAlt)}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">
     </div>`;
+    return eager && project.imageCaption
+        ? `<figure class="project-figure">${media}<figcaption>${escape(project.imageCaption)}</figcaption></figure>`
+        : media;
 }
 
 function card(project, prefix, heading = 'h3') {
@@ -67,11 +71,11 @@ function card(project, prefix, heading = 'h3') {
     return `<article class="project-card">
       <a class="media-link" href="${prefix}${pathOf(project)}" tabindex="-1" aria-hidden="true">${preview(project, prefix)}</a>
       <div class="card-content">
-        <p class="label card-label">${escape(area.nav)}</p>
+        <p class="label card-label">${escape(project.cardLabel ?? area.nav)}</p>
         <${heading}><a href="${prefix}${pathOf(project)}">${escape(project.title)}</a></${heading}>
         <p>${escape(project.summary)}</p>
         <ul class="tags" aria-label="Skills">${project.tags.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>
-        <a class="text-link" href="${prefix}${pathOf(project)}">${project.links.some(link => link.type === 'pdf') ? 'View case study' : 'View project'}</a>
+        <a class="text-link" href="${prefix}${pathOf(project)}">${escape(project.cardLinkLabel ?? (project.links.some(link => link.type === 'pdf') ? 'View case study' : 'View project'))}</a>
       </div>
     </article>`;
 }

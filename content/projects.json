@@ -23,6 +23,39 @@
     ]
   },
   {
+    "slug": "shopzada-data-warehouse",
+    "area": "business-analysis-quality-assurance",
+    "title": "ShopZada Data Warehouse",
+    "subtitle": "Reporting requirements, delivery planning, and data quality",
+    "type": "Data warehousing course project",
+    "period": "2025",
+    "cardLabel": "Project Manager",
+    "cardLinkLabel": "View case study",
+    "image": "assets/images/shopzada-timeline.webp",
+    "imageAlt": "Six-week milestone plan for ingestion, dimensional design, warehouse loading, testing, and dashboard work",
+    "imageLayout": "diagram",
+    "imageCaption": "Milestone plan from our final project documentation.",
+    "summary": "I managed a seven-person team building a warehouse for e-commerce reporting. I helped define the reporting questions, check the data model against them, and plan how we would test the pipeline.",
+    "tags": ["Delivery planning", "KPI requirements", "Data quality"],
+    "links": [
+      { "label": "View the test suite", "url": "https://github.com/ryvxz/shopzada-data-warehouse/blob/main/docs/test_cases_quality_edge_cases.md" },
+      { "label": "View the team repository", "url": "https://github.com/ryvxz/shopzada-data-warehouse" }
+    ],
+    "facts": [
+      { "label": "My role", "value": "Project Manager" },
+      { "label": "Team", "value": "Seven students" },
+      { "label": "Methods and tools", "value": "Kimball dimensional modeling, PostgreSQL, Airflow, and Metabase" }
+    ],
+    "sections": [
+      { "title": "Planning the work", "text": "I led role assignment and set up our delivery checklist and shared project folder. The checklist tracked who owned ingestion, modeling, infrastructure, and reporting. When ingestion finished late, the transformation team had its logic sketched out. The next step was to align those scripts with the staging output." },
+      { "title": "Turning business questions into KPIs", "text": "I worked with our BI developer to refine three questions about revenue drivers, repeat purchases, and merchant fulfillment. We identified the measures and source tables each question needed. That gave the dashboard plan a purpose for each chart and helped us decide what to check in the warehouse design." },
+      { "title": "Checking what the model could answer", "text": "I reviewed the proposed fact and dimension tables with our Data Architect. For revenue by product, we checked that each sales record represented one line item in an order and could be linked to its product. We could use delivery-delay data for fulfillment reporting. Adding cancellation and return rates would require bringing explicit status data into staging." },
+      { "title": "Planning data-quality checks", "text": "I added test cases and a generator for synthetic inputs covering missing values, duplicate records, and changes to source columns. For example, renaming a source column gave us a case for checking whether a schema change would be detected before it reached reporting." },
+      { "title": "What the team built", "text": "We built a pipeline that ingested source files, checked data quality, and loaded fact and dimension tables into PostgreSQL. Airflow coordinated the workflow. We prepared SQL queries and dashboard mockups for the revenue, customer, and fulfillment questions." },
+      { "title": "What I’d bring to a BA role", "text": "I’d carry forward the link between the question, the data, and the acceptance check. For a metric like return rate, I’d agree on the definition, confirm that the source captures returns, and document how to verify the calculation before putting it on a dashboard." }
+    ]
+  },
+  {
     "slug": "baybayingo",
     "area": "software-development",
     "title": "BaybayinGo!",
