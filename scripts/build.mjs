@@ -6,6 +6,7 @@ const root = fileURLToPath(new URL('../', import.meta.url));
 const projects = JSON.parse(await readFile(resolve(root, 'content/projects.json'), 'utf8'));
 const site = 'https://drichik0.github.io/';
 const profile = 'https://github.com/Drichik0';
+const linkedin = 'https://www.linkedin.com/in/paul-aldrich-pimentel/';
 const email = 'pdrich24pimentel@gmail.com';
 const areas = [
     { slug: 'business-analysis-quality-assurance', title: 'Business Analysis & Quality Assurance', nav: 'Business Analysis', description: 'Stakeholder needs, requirements, and what I tested.' },
@@ -35,21 +36,24 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
   <link rel="icon" href="${prefix}assets/images/pa.png" type="image/png">
   <link rel="stylesheet" href="${prefix}assets/site.css">
   <script defer src="${prefix}assets/site.js"></script>
+  <script type="module" src="${prefix}assets/path-animation.js"></script>
   <title>${escape(title)}</title>
 </head>
 <body>
+  <canvas class="path-background" aria-hidden="true"></canvas>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="frame header-inner">
       <a class="brand" href="${prefix || './'}" aria-label="Paul Aldrich Pimentel, home"><span class="brand-mark" aria-hidden="true">PA</span><span>Paul Pimentel</span></a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu<span aria-hidden="true"></span></button>
       <nav id="main-nav" aria-label="Main navigation">
-        ${nav}<a href="${about}">About</a><a class="profile-link" href="${profile}">GitHub</a>
+        ${nav}<a href="${about}">About</a>
+        <div class="profile-links"><a class="profile-link" href="${profile}">GitHub</a><a class="profile-link" href="${linkedin}">LinkedIn</a></div>
       </nav>
     </div>
   </header>
   <main id="main">${body}</main>
-  <footer class="site-footer"><div class="frame footer-inner"><span>Paul Aldrich Pimentel</span><a href="${profile}">GitHub profile</a></div></footer>
+  <footer class="site-footer"><div class="frame footer-inner"><span>Paul Aldrich Pimentel</span><div class="footer-profiles"><a href="${profile}">GitHub profile</a><a href="${linkedin}">LinkedIn profile</a></div></div></footer>
 </body>
 </html>
 `;
@@ -107,7 +111,7 @@ const home = layout({
     <div>
       <p>I’m a Computer Science student specializing in Data Science at the University of Santo Tomas. I worked on Business Analysis and Quality Assurance for UST ARCH and built BaybayinGo! as an individual course project.</p>
       <p>I’m interested in business analysis, software quality assurance, and building small tools that make a task easier to learn or complete.</p>
-      <div class="about-links"><a class="text-link" href="mailto:${email}">${email}</a><a class="text-link" href="${profile}">Find me on GitHub</a></div>
+      <div class="about-links"><a class="text-link" href="mailto:${email}">${email}</a><a class="text-link" href="${profile}">Find me on GitHub</a><a class="text-link" href="${linkedin}">Connect on LinkedIn</a></div>
     </div>
   </section>`,
 });
@@ -153,8 +157,8 @@ for (const project of projects) {
               <p class="label">${escape(project.type)}${project.period ? ` / ${escape(project.period)}` : ''}</p>
               <h1>${escape(project.title)}</h1>
               <p class="detail-subtitle">${escape(project.subtitle)}</p>
-              <p class="page-description">${escape(project.summary)}</p>
-              <div class="actions">${buttons}</div>
+              <p class="page-description">${escape(project.summary)}</p>${buttons ? `
+              <div class="actions">${buttons}</div>` : ''}
             </div>
             ${preview(project, '../../', true)}
           </div>

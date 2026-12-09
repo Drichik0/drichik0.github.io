@@ -24,6 +24,7 @@
 html { scroll-behavior: smooth; }
 [id] { scroll-margin-top: 6rem; }
 body {
+  isolation: isolate;
   margin: 0;
   min-width: 280px;
   color: var(--ink);
@@ -34,13 +35,14 @@ body::before {
   position: absolute;
   inset: 0 0 auto;
   height: 720px;
-  z-index: -1;
+  z-index: -2;
   pointer-events: none;
   content: "";
   background-image: radial-gradient(#5b60756b 1px, transparent 1px);
   background-size: 24px 24px;
   mask-image: linear-gradient(#000 0%, transparent 85%);
 }
+.path-background { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 p { margin: 0 0 1rem; }
@@ -54,10 +56,11 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .header-inner { display: flex; min-height: 75px; align-items: center; gap: clamp(1rem, 4vw, 3.1rem); }
 .brand { margin-right: auto; display: inline-flex; align-items: center; gap: .7rem; font-family: var(--display); font-weight: 700; white-space: nowrap; }
 .brand-mark { display: inline-grid; width: 34px; height: 34px; place-content: center; border: 1px solid #516664; border-radius: 7px; color: var(--accent); background: #1b2528; font-size: .83rem; line-height: 1; }
-.site-header nav { display: flex; align-items: center; gap: clamp(1rem, 3vw, 2rem); }
+.site-header nav { display: flex; align-items: center; gap: clamp(.85rem, 2.4vw, 1.8rem); }
 .site-header nav a { color: var(--muted); font-size: .92rem; font-weight: 600; white-space: nowrap; }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--accent); }
 .profile-link { padding: .4rem .85rem; border: 1px solid var(--line); border-radius: 6px; }
+.profile-links { display: flex; gap: .45rem; }
 .menu-toggle { display: none; }
 .skip-link { position: fixed; top: .7rem; left: .7rem; z-index: 5; transform: translateY(-150%); background: var(--accent); color: var(--bg); padding: .6rem 1rem; font-weight: 700; }
 .skip-link:focus { transform: none; }
@@ -131,7 +134,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .about p { color: var(--muted); max-width: 56ch; }
 .about-links { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; overflow-wrap: anywhere; }
 .site-footer { border-top: 1px solid var(--subtle-line); }
-.footer-inner { display: flex; justify-content: space-between; gap: 1rem; padding-block: 1.3rem; color: var(--muted); font-size: .88rem; }
+.footer-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .55rem 1.2rem; padding-block: 1.3rem; color: var(--muted); font-size: .88rem; }
+.footer-profiles { display: flex; flex-wrap: wrap; gap: .45rem 1rem; }
 .footer-inner a:hover { color: var(--accent); }
 
 .breadcrumb { display: flex; flex-wrap: wrap; gap: .55rem; align-items: center; font-size: .9rem; color: var(--muted); margin-bottom: 1.65rem; }
@@ -191,7 +195,8 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .menu-toggle:not([hidden])[aria-expanded="false"] + nav { display: none; }
   .site-header nav { flex: 0 0 100%; flex-direction: column; align-items: stretch; gap: 0; padding-top: .35rem; border-top: 1px solid var(--line); }
   .site-header nav a { display: flex; align-items: center; min-height: 44px; padding: .5rem .35rem; }
-  .site-header .profile-link { border: 0; border-radius: 0; }
+  .site-header .profile-links { gap: .65rem; margin-block: .35rem; }
+  .site-header .profile-link { padding-inline: .8rem; }
   .detail-heading { grid-template-columns: 1fr; }
   .hero h1 { font-size: clamp(3.45rem, 11vw, 5.7rem); }
   .hero-role { margin-top: 1.12rem; }
@@ -208,6 +213,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .card-content { padding-inline: 1.04rem; }
 }
 @media (prefers-reduced-motion: reduce) {
+  .path-background { display: none; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
   .button:hover, .project-card:hover { translate: none; }
 }
