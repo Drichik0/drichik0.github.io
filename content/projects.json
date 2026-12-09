@@ -73,7 +73,6 @@
     ],
     "sections": [
       { "title": "What we wanted to understand", "text": "We looked at how annual net forest loss and reported malaria incidence varied together across countries and over time. The team built Tableau views for planners reviewing country patterns and readers looking up reported rates." },
-      { "title": "What I contributed", "text": "I contributed to the research and writing of our group manuscript." },
       { "title": "Why we focused on Sub-Saharan Africa", "text": "Malaria rates were missing for 51.5% of country-years globally and 6.25% in Sub-Saharan Africa. We kept the global view for context and examined the region with more complete reporting in greater detail." }
     ]
   },
