@@ -10,7 +10,7 @@
     "imageAlt": "The UST ARCH adviser directory with faculty specializations and application statuses",
     "summary": "A research coordination system for UST Senior High School, built around faculty matching, consultations, and final manuscript submission.",
     "tags": ["Requirements", "Process mapping", "QA"],
-    "links": [{ "label": "Read the 15-page case study", "path": "assets/documents/ust-arch-case-study.pdf", "type": "pdf" }],
+    "links": [{ "label": "Read the 15-page case study", "path": "assets/documents/ust-arch-case-study.pdf", "type": "pdf", "heading": "Full ARCH case study", "description": "Process maps, requirements, screenshots, and QA evidence." }],
     "facts": [
       { "label": "My role", "value": "Business Analyst and QA" },
       { "label": "Stakeholder", "value": "UST Senior High School" },
@@ -37,7 +37,7 @@
     "imageCaption": "Milestone plan from our final project documentation.",
     "summary": "I managed a seven-person team building an e-commerce data warehouse. We defined reporting measures for revenue, repeat purchases, and merchant fulfillment, then checked what the available data could support.",
     "tags": ["Delivery planning", "KPI requirements", "Data quality"],
-    "links": [],
+    "links": [{ "label": "Read the 7-page case study", "path": "assets/documents/shopzada-case-study.pdf", "type": "pdf", "heading": "Full ShopZada case study", "description": "Delivery timeline, KPI-to-data mapping, and data-quality checks." }],
     "facts": [
       { "label": "My role", "value": "Project Manager" },
       { "label": "Team", "value": "Seven students" },

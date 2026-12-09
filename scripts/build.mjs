@@ -34,9 +34,9 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
   ${image ? `<meta property="og:image" content="${site}${image}">` : ''}
   <link rel="canonical" href="${site}${path}">
   <link rel="icon" href="${prefix}assets/images/pa.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/site.css">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=city-map">
   <script defer src="${prefix}assets/site.js"></script>
-  <script type="module" src="${prefix}assets/path-animation.js"></script>
+  <script type="module" src="${prefix}assets/path-animation.js?v=city-map"></script>
   <title>${escape(title)}</title>
 </head>
 <body>
@@ -141,7 +141,7 @@ for (const area of areas) {
 for (const project of projects) {
     const area = areas.find(candidate => candidate.slug === project.area);
     if (!area) throw new Error(`Unknown project area: ${project.area}`);
-    const hasPdf = project.links.some(link => link.type === 'pdf');
+    const caseStudy = project.links.find(link => link.type === 'pdf');
     const buttons = project.links.map((link, i) => {
         const href = link.url ?? `../../${link.path}`;
         return `<a class="button ${i === 0 ? 'primary' : 'secondary'}" href="${escape(href)}">${escape(link.label)}${link.type === 'pdf' ? '<span class="button-meta">PDF</span>' : ''}</a>`;
@@ -164,6 +164,6 @@ for (const project of projects) {
           </div>
           <dl class="project-facts">${project.facts.map(fact => `<div><dt>${escape(fact.label)}</dt><dd>${escape(fact.value)}</dd></div>`).join('')}</dl>
           <div class="detail-sections">${project.sections.map(section => `<section><h2>${escape(section.title)}</h2><p>${escape(section.text)}</p></section>`).join('')}</div>
-          ${hasPdf ? `<div class="document-box"><div><h2>Full ARCH case study</h2><p>Process maps, requirements, screenshots, and QA evidence.</p></div>${buttons}</div>\n          ` : ''}</article>`,
+          ${caseStudy ? `<div class="document-box"><div><h2>${escape(caseStudy.heading)}</h2><p>${escape(caseStudy.description)}</p></div>${buttons}</div>\n          ` : ''}</article>`,
     }));
 }

@@ -12,9 +12,9 @@
   <meta property="og:image" content="https://drichik0.github.io/assets/images/shopzada-timeline.webp">
   <link rel="canonical" href="https://drichik0.github.io/business-analysis-quality-assurance/shopzada-data-warehouse/">
   <link rel="icon" href="../../assets/images/pa.png" type="image/png">
-  <link rel="stylesheet" href="../../assets/site.css">
+  <link rel="stylesheet" href="../../assets/site.css?v=city-map">
   <script defer src="../../assets/site.js"></script>
-  <script type="module" src="../../assets/path-animation.js"></script>
+  <script type="module" src="../../assets/path-animation.js?v=city-map"></script>
   <title>ShopZada Data Warehouse | Paul Aldrich Pimentel</title>
 </head>
 <body>
@@ -38,6 +38,7 @@
               <h1>ShopZada Data Warehouse</h1>
               <p class="detail-subtitle">Reporting requirements, delivery planning, and data quality</p>
               <p class="page-description">I managed a seven-person team building an e-commerce data warehouse. We defined reporting measures for revenue, repeat purchases, and merchant fulfillment, then checked what the available data could support.</p>
+              <div class="actions"><a class="button primary" href="../../assets/documents/shopzada-case-study.pdf">Read the 7-page case study<span class="button-meta">PDF</span></a></div>
             </div>
             <figure class="project-figure"><div class="project-media diagram-media">
       <img src="../../assets/images/shopzada-timeline.webp" alt="Six-week milestone plan for ingestion, dimensional design, warehouse loading, testing, and dashboard work" fetchpriority="high" decoding="async">
@@ -45,6 +46,7 @@
           </div>
           <dl class="project-facts"><div><dt>My role</dt><dd>Project Manager</dd></div><div><dt>Team</dt><dd>Seven students</dd></div><div><dt>Methods and tools</dt><dd>Kimball dimensional modeling, PostgreSQL, Airflow, and Metabase</dd></div></dl>
           <div class="detail-sections"><section><h2>Planning the work</h2><p>I led role assignment and set up our delivery checklist and shared project folder. The checklist tracked who owned ingestion, modeling, infrastructure, and reporting. When ingestion finished late, the transformation team had its logic sketched out. The next step was to align those scripts with the staging output.</p></section><section><h2>Turning business questions into KPIs</h2><p>I worked with our BI developer to refine three questions about revenue drivers, repeat purchases, and merchant fulfillment. We identified the measures and source tables each question needed. That gave the dashboard plan a purpose for each chart and helped us decide what to check in the warehouse design.</p></section><section><h2>What the fulfillment data could support</h2><p>I helped review the warehouse model with our Data Architect. For merchant fulfillment, the available data supported delivery-delay reporting. To calculate cancellation and return rates, the team would need explicit status data and a way to connect it to orders. That gave us a concrete data requirement for expanding the report.</p></section><section><h2>Writing data-quality test cases</h2><p>I wrote test cases and created synthetic inputs for missing values, duplicate records, and changes to source columns. One case specified what the pipeline should report when an input column was renamed.</p></section><section><h2>What the team built</h2><p>We built a pipeline that ingested source files, checked data quality, and loaded fact and dimension tables into PostgreSQL. Airflow coordinated the workflow. We prepared SQL queries and dashboard mockups for the revenue, customer, and fulfillment questions.</p></section><section><h2>What I’d bring to a BA role</h2><p>For each requested measure, I’d agree on its definition, confirm the source captures the events it counts, and write an acceptance check before dashboard development. For return rate, that means deciding which orders count, where we record returns, and how to verify the rate against a sample.</p></section></div>
+          <div class="document-box"><div><h2>Full ShopZada case study</h2><p>Delivery timeline, KPI-to-data mapping, and data-quality checks.</p></div><a class="button primary" href="../../assets/documents/shopzada-case-study.pdf">Read the 7-page case study<span class="button-meta">PDF</span></a></div>
           </article></main>
   <footer class="site-footer"><div class="frame footer-inner"><span>Paul Aldrich Pimentel</span><div class="footer-profiles"><a href="https://github.com/Drichik0">GitHub profile</a><a href="https://www.linkedin.com/in/paul-aldrich-pimentel/">LinkedIn profile</a></div></div></footer>
 </body>

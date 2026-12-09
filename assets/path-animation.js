@@ -1,131 +1,139 @@
+import { makeCity, shortestRoute } from './city-graph.js';
+
 const canvas = document.querySelector('.path-background');
 const context = canvas?.getContext('2d');
+const map = document.createElement('canvas');
+const mapContext = map.getContext('2d');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const storageKey = 'portfolio-path-animation';
+let city;
+let width;
+let height;
+let scale;
 let frame;
 
-export function findShortestPath(columns, rows, start, goal, blocked) {
-    const parents = new Int32Array(columns * rows).fill(-1);
-    const explored = [];
-    const queue = [start];
-    parents[start] = start;
-
-    for (let head = 0; head < queue.length; head++) {
-        const cell = queue[head];
-        explored.push(cell);
-        if (cell === goal) {
-            const path = [goal];
-            while (path.at(-1) !== start) path.push(parents[path.at(-1)]);
-            return { explored, path: path.reverse() };
-        }
-
-        const x = cell % columns;
-        const y = Math.floor(cell / columns);
-        const neighbors = [
-            x < columns - 1 ? cell + 1 : -1,
-            x > 0 ? cell - 1 : -1,
-            y < rows - 1 ? cell + columns : -1,
-            y > 0 ? cell - columns : -1,
-        ];
-        for (const next of neighbors) {
-            if (next < 0 || parents[next] >= 0 || blocked.has(next)) continue;
-            parents[next] = cell;
-            queue.push(next);
-        }
-    }
-    return { explored, path: [] };
-}
-
-function makeRoute(width, height, origin) {
-    const size = Math.max(24, Math.ceil(Math.max(width, height) / 72));
-    const columns = Math.max(4, Math.floor(width / size));
-    const rows = Math.max(4, Math.floor(height / size));
-    const cellWidth = width / columns;
-    const cellHeight = height / rows;
-    const point = index => ({
-        x: (index % columns + .5) * cellWidth,
-        y: (Math.floor(index / columns) + .5) * cellHeight,
-    });
-    const startColumn = Math.max(1, Math.min(columns - 2, Math.floor(origin.x / cellWidth)));
-    const startRow = Math.max(1, Math.min(rows - 2, Math.floor(origin.y / cellHeight)));
-    const goalColumn = startColumn < columns / 2 ? columns - 2 : 1;
-    const goalRow = startRow < rows / 2
-        ? Math.min(rows - 2, startRow + Math.ceil(rows / 4))
-        : Math.max(1, startRow - Math.ceil(rows / 4));
-    const start = startRow * columns + startColumn;
-    const goal = goalRow * columns + goalColumn;
-    const blocked = new Set();
-    const wallColumn = Math.floor((startColumn + goalColumn) / 2);
-
-    if (wallColumn !== startColumn && wallColumn !== goalColumn) {
-        const first = Math.max(1, Math.min(startRow, goalRow) - 1);
-        const last = Math.min(rows - 2, Math.max(startRow, goalRow) + 1);
-        for (let row = first; row <= last; row++) blocked.add(row * columns + wallColumn);
-    }
-    const { explored, path } = findShortestPath(columns, rows, start, goal, blocked);
-    return { explored: explored.map(point), path: path.map(point), wall: [...blocked].map(point) };
-}
-
-function stopAnimation() {
-    cancelAnimationFrame(frame);
+function paintMap() {
     context.resetTransform();
     context.clearRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(map, 0, 0);
+    context.setTransform(scale, 0, 0, scale, 0, 0);
+}
+
+function setUpMap() {
+    cancelAnimationFrame(frame);
+    ({ width, height } = canvas.getBoundingClientRect());
+    if (width < 1 || height < 1) return;
+
+    scale = Math.min(devicePixelRatio || 1, 2, 2048 / Math.max(width, height));
+    canvas.width = map.width = Math.ceil(width * scale);
+    canvas.height = map.height = Math.ceil(height * scale);
+    mapContext.setTransform(scale, 0, 0, scale, 0, 0);
+    city = makeCity(width, height);
+
+    const streets = new Path2D();
+    const avenues = new Path2D();
+    for (const { from, to, major } of city.roads) {
+        const layer = major ? avenues : streets;
+        layer.moveTo(from.x, from.y);
+        layer.lineTo(to.x, to.y);
+    }
+    mapContext.lineJoin = 'round';
+    mapContext.lineWidth = .8;
+    mapContext.strokeStyle = '#43597557';
+    mapContext.stroke(streets);
+    mapContext.lineWidth = 1.25;
+    mapContext.strokeStyle = '#58739260';
+    mapContext.stroke(avenues);
+    paintMap();
+}
+
+function nearestNode(x, y) {
+    let nearest;
+    let nearestDistance = Infinity;
+    for (const node of city.connected) {
+        const distance = (node.x - x) ** 2 + (node.y - y) ** 2;
+        if (distance < nearestDistance) {
+            nearest = node;
+            nearestDistance = distance;
+        }
+    }
+    return nearest;
+}
+
+function drawStreets(edges, first, end, color, lineWidth) {
+    context.beginPath();
+    for (let i = first; i < end; i++) {
+        const { from, to } = edges[i];
+        context.moveTo(from.x, from.y);
+        context.lineTo(to.x, to.y);
+    }
+    context.strokeStyle = color;
+    context.lineWidth = lineWidth;
+    context.stroke();
+}
+
+function drawMarker(node, color, halo) {
+    context.beginPath();
+    context.arc(node.x, node.y, 8, 0, 2 * Math.PI);
+    context.fillStyle = halo;
+    context.fill();
+    context.beginPath();
+    context.arc(node.x, node.y, 3.3, 0, 2 * Math.PI);
+    context.fillStyle = color;
+    context.fill();
 }
 
 function playAnimation(origin) {
-    if (reducedMotion.matches) return;
-    stopAnimation();
-
-    const { width, height } = canvas.getBoundingClientRect();
-    if (width < 1 || height < 1) return;
-    const scale = Math.min(devicePixelRatio || 1, 2, 1920 / Math.max(width, height));
-    canvas.width = Math.ceil(width * scale);
-    canvas.height = Math.ceil(height * scale);
-    context.setTransform(scale, 0, 0, scale, 0, 0);
-    const { explored, path, wall } = makeRoute(width, height, origin ?? { x: width * .23, y: height * .28 });
+    if (reducedMotion.matches || !city?.connected.length) return;
+    cancelAnimationFrame(frame);
+    const { x, y } = origin ?? { x: width * .20, y: height * .64 };
+    const start = nearestNode(x, y);
+    const goal = nearestNode(
+        width * (start.x < width / 2 ? .83 : .17),
+        height * (start.y < height / 2 ? .67 : .32),
+    );
+    const { explored, path } = shortestRoute(city.nodes, start, goal);
     if (path.length < 2) return;
-    const startTime = performance.now();
+
+    const startedAt = performance.now();
+    const searchTime = 1150;
+    const routeTime = 560;
+    const duration = 3050;
 
     function draw(now) {
-        const elapsed = Math.max(0, now - startTime);
-        const opacity = Math.max(0, Math.min(1, (1850 - elapsed) / 550));
-        context.clearRect(0, 0, width + 1, height + 1);
-        if (!opacity) return;
+        const elapsed = Math.max(0, now - startedAt);
+        paintMap();
+        if (elapsed >= duration) return;
 
-        const revealed = Math.floor(explored.length * Math.min(1, elapsed / 520));
-        context.globalAlpha = opacity * Math.min(1, elapsed / 100);
-        context.fillStyle = '#a6f0d832';
-        for (let i = 0; i < revealed; i += 2) {
-            const { x, y } = explored[i];
-            context.fillRect(x - 1, y - 1, 2, 2);
-        }
-        context.fillStyle = '#c6b9fd38';
-        for (const { x, y } of wall) context.fillRect(x - 3, y - 3, 6, 6);
-
-        const travel = (path.length - 1) * Math.max(0, Math.min(1, (elapsed - 360) / 720));
-        const reached = Math.floor(travel);
-        const last = path[reached];
-        const next = path[reached + 1] ?? last;
-        const fraction = travel - reached;
-        const tip = { x: last.x + (next.x - last.x) * fraction, y: last.y + (next.y - last.y) * fraction };
-
-        context.beginPath();
-        context.moveTo(path[0].x, path[0].y);
-        for (let i = 1; i <= reached; i++) context.lineTo(path[i].x, path[i].y);
-        context.lineTo(tip.x, tip.y);
-        context.lineJoin = 'round';
+        const fade = Math.min(1, (duration - elapsed) / 750);
+        context.globalAlpha = fade * Math.min(1, elapsed / 120);
         context.lineCap = 'round';
-        context.strokeStyle = '#a6f0d842';
-        context.lineWidth = 7;
-        context.stroke();
-        context.strokeStyle = '#a6f0d888';
-        context.lineWidth = 1.5;
-        context.stroke();
-        context.fillStyle = '#a6f0d8a0';
-        context.beginPath();
-        context.arc(tip.x, tip.y, 3, 0, 2 * Math.PI);
-        context.fill();
+        context.lineJoin = 'round';
+        const drawn = Math.floor(explored.length * Math.min(1, elapsed / searchTime));
+        drawStreets(explored, 0, drawn, '#46bde58a', 1.5);
+        if (elapsed < searchTime) drawStreets(explored, Math.max(0, drawn - 45), drawn, '#68e7ffcf', 2.15);
 
+        if (elapsed >= searchTime) {
+            const progress = (path.length - 1) * Math.min(1, (elapsed - searchTime) / routeTime);
+            const reached = Math.floor(progress);
+            const last = path[reached];
+            const next = path[reached + 1] ?? last;
+            const fraction = progress - reached;
+            context.beginPath();
+            context.moveTo(start.x, start.y);
+            for (let i = 1; i <= reached; i++) context.lineTo(path[i].x, path[i].y);
+            context.lineTo(last.x + (next.x - last.x) * fraction, last.y + (next.y - last.y) * fraction);
+            context.strokeStyle = '#f2d78844';
+            context.lineWidth = 8;
+            context.stroke();
+            context.strokeStyle = '#ffe48de8';
+            context.lineWidth = 2.5;
+            context.stroke();
+        }
+
+        drawMarker(start, '#a0ffe1', '#a0ffe14a');
+        drawMarker(goal, '#ffbb93', '#ff975552');
+        context.globalAlpha = 1;
         frame = requestAnimationFrame(draw);
     }
 
@@ -140,20 +148,20 @@ function playAfterNavigation() {
             playAnimation();
         }
     } catch {
-        // The animation still works on the current page if session storage is unavailable.
+        // The current page can still animate if session storage is unavailable.
     }
 }
 
-if (context) {
+if (context && mapContext) {
+    setUpMap();
     document.addEventListener('click', event => {
         const control = event.target instanceof Element && event.target.closest('button, a[href]');
         if (!control || control.matches('.skip-link') || event.defaultPrevented || reducedMotion.matches) return;
 
         const bounds = control.getBoundingClientRect();
-        const origin = event.detail
+        playAnimation(event.detail
             ? { x: event.clientX, y: event.clientY }
-            : { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 };
-        playAnimation(origin);
+            : { x: bounds.left + bounds.width / 2, y: bounds.top + bounds.height / 2 });
 
         if (!(control instanceof HTMLAnchorElement) || control.hasAttribute('download') ||
             event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
@@ -169,8 +177,14 @@ if (context) {
             // Navigation can proceed without replaying the animation on the next page.
         }
     });
-    reducedMotion.addEventListener('change', stopAnimation);
-    addEventListener('pagehide', stopAnimation);
-    addEventListener('resize', stopAnimation);
+
+    function restoreMap() {
+        cancelAnimationFrame(frame);
+        paintMap();
+    }
+
+    reducedMotion.addEventListener('change', restoreMap);
+    addEventListener('pagehide', restoreMap);
+    addEventListener('resize', setUpMap);
     playAfterNavigation();
 }

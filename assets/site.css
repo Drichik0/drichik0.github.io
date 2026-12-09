@@ -38,7 +38,7 @@ body::before {
   z-index: -2;
   pointer-events: none;
   content: "";
-  background-image: radial-gradient(#5b60756b 1px, transparent 1px);
+  background-image: radial-gradient(#5b607532 1px, transparent 1px);
   background-size: 24px 24px;
   mask-image: linear-gradient(#000 0%, transparent 85%);
 }
@@ -213,7 +213,6 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
   .card-content { padding-inline: 1.04rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .path-background { display: none; }
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
   .button:hover, .project-card:hover { translate: none; }
 }
