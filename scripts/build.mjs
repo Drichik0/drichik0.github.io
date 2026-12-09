@@ -9,7 +9,7 @@ const profile = 'https://github.com/Drichik0';
 const linkedin = 'https://www.linkedin.com/in/paul-aldrich-pimentel/';
 const email = 'pdrich24pimentel@gmail.com';
 const areas = [
-    { slug: 'business-analysis-quality-assurance', title: 'Case Studies & Artifacts', description: 'Project write-ups, process maps, delivery plans, and examples of how I tested requirements.' },
+    { slug: 'business-analysis-quality-assurance', title: 'Case Studies & Artifacts', description: 'Project write-ups, process maps, delivery plans, data stories, and examples of how I tested requirements.' },
     { slug: 'software-development', title: 'Apps & Tools', description: 'Apps, programs, and notebooks I’ve built.' },
 ];
 const escape = (value = '') => value.replace(/[&<>"']/g, char => ({

@@ -54,6 +54,32 @@
     ]
   },
   {
+    "slug": "forest-loss-and-malaria",
+    "area": "business-analysis-quality-assurance",
+    "title": "Forest Loss and Malaria",
+    "subtitle": "How reporting gaps shaped a data visualization project",
+    "type": "Data analysis and visualization course project",
+    "period": "2026",
+    "cardLabel": "Data Storytelling & Research Writing",
+    "image": "assets/images/forest-loss-malaria-coverage.webp",
+    "imageAlt": "Course presentation slide showing that 51.5% of global country-years lacked a malaria rate, compared with 6.25% in Sub-Saharan Africa",
+    "imageCaption": "Malaria data coverage slide from our final course presentation.",
+    "summary": "I contributed to our research manuscript and presented how we prepared the data, why we looked more closely at Sub-Saharan Africa, and what the findings could support.",
+    "tags": ["Data coverage", "Research writing", "Presentation"],
+    "links": [{ "label": "Read the 3-page case study", "path": "assets/documents/forest-loss-and-malaria-case-study.pdf", "type": "pdf", "heading": "Full Forest Loss and Malaria case study", "description": "Screenshots from the final presentation and Tableau dashboard, plus an excerpt from the group manuscript." }],
+    "facts": [
+      { "label": "My role", "value": "Data Storytelling & Research Writing" },
+      { "label": "Team", "value": "Three students at the University of Santo Tomas" },
+      { "label": "Data", "value": "World Bank indicators for 217 countries and economies, 2000–2023" }
+    ],
+    "sections": [
+      { "title": "What we wanted to understand", "text": "We looked at how annual net forest loss and reported malaria incidence varied together across countries and over time. The team built Tableau views for planners reviewing country patterns and readers looking up reported rates." },
+      { "title": "What I contributed", "text": "I contributed to our group manuscript and took the data preparation, reporting coverage, and results section of the presentation. I explained how we joined five indicators by country and year and why an unreported malaria rate stayed blank." },
+      { "title": "Why we focused on Sub-Saharan Africa", "text": "Malaria rates were missing for 51.5% of country-years globally and 6.25% in Sub-Saharan Africa. I used that comparison to explain why we kept the global view for context and examined the better-covered region in more detail." },
+      { "title": "What I’d bring to a BA role", "text": "Before presenting a finding, I’d write down what each measure counts, which records it leaves out, and what decision it can support. Here, a country-level pattern could guide a request for local data. A district-level assessment would need its own data." }
+    ]
+  },
+  {
     "slug": "baybayingo",
     "area": "software-development",
     "title": "BaybayinGo!",
