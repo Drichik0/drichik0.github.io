@@ -34,9 +34,9 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
   ${image ? `<meta property="og:image" content="${site}${image}">` : ''}
   <link rel="canonical" href="${site}${path}">
   <link rel="icon" href="${prefix}assets/images/pa.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/site.css?v=city-map">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=manila">
   <script defer src="${prefix}assets/site.js"></script>
-  <script type="module" src="${prefix}assets/path-animation.js?v=city-map"></script>
+  <script type="module" src="${prefix}assets/path-animation.js?v=manila"></script>
   <title>${escape(title)}</title>
 </head>
 <body>
@@ -54,6 +54,7 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
   </header>
   <main id="main">${body}</main>
   <footer class="site-footer"><div class="frame footer-inner"><span>Paul Aldrich Pimentel</span><div class="footer-profiles"><a href="${profile}">GitHub profile</a><a href="${linkedin}">LinkedIn profile</a></div></div></footer>
+  <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
 </body>
 </html>
 `;
@@ -96,7 +97,6 @@ const home = layout({
     <p class="hero-desc">I like figuring out how a workflow should run, checking what happens at the edges, and building tools people can use.</p>
     <div class="actions">
       <a class="button primary" href="#work">Explore my work</a>
-      <a class="button secondary" href="business-analysis-quality-assurance/ust-arch/">Read the ARCH case study</a>
     </div>
   </section>
   <section class="frame work-section" id="work" aria-labelledby="work-title">

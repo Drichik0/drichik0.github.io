@@ -1,10 +1,3 @@
-function randomSequence(seed) {
-    return () => {
-        seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-        return seed / 2 ** 32;
-    };
-}
-
 function largestComponent(nodes) {
     const visited = new Set();
     let largest = [];
@@ -24,64 +17,54 @@ function largestComponent(nodes) {
     return largest;
 }
 
-export function makeCity(width, height) {
-    const random = randomSequence(8917);
-    const columns = Math.max(11, Math.min(62, Math.round(width / 22)));
-    const rows = Math.max(12, Math.min(44, Math.round(height / 22)));
-    const cellWidth = width / columns;
-    const cellHeight = height / rows;
+export function makeCity(data, width, height) {
+    const scale = Math.max(width / data.width, height / data.height);
+    const offsetX = (width - data.width * scale) / 2;
+    const offsetY = (height - data.height * scale) / 2;
     const nodes = [];
     const roads = [];
-    const grid = Array.from({ length: rows }, () => Array(columns).fill(null));
-    const river = y => width * (.51 + .062 * Math.sin(y / height * 6.5 - .7));
-    const riverGap = Math.min(24, Math.max(8, width * .016));
-    const bridgeRows = [.15, .31, .49, .66, .83].map(share => Math.round(share * (rows - 1)));
-    const nearBridge = row => bridgeRows.some(bridge => Math.abs(row - bridge) <= .5);
+    const mapped = data.vertices.map(([lng, lat]) => {
+        const x = offsetX + lng * scale;
+        const y = offsetY + lat * scale;
+        if (x < -15 || x > width + 15 || y < -15 || y > height + 15) return null;
+        const node = { index: nodes.length, x, y, exits: [] };
+        nodes.push(node);
+        return node;
+    });
 
-    for (let row = 0; row < rows; row++) {
-        for (let column = 0; column < columns; column++) {
-            const u = 2 * (column + .5) / columns - 1;
-            const v = 2 * (row + .5) / rows - 1;
-            const boundary = 1.06 + .105 * Math.sin(u * 8 + v * 4) + .075 * Math.cos(v * 12 - u * 3);
-            if (u * u + v * v > boundary) continue;
-
-            const x = (column + .5 + .42 * Math.sin(row * .21 + column * .1) + (random() - .5) * .49) * cellWidth;
-            const y = (row + .5 + .57 * Math.sin(column * .18 - row * .1) + (random() - .5) * .49) * cellHeight;
-            const bank = x - river(y);
-            if (Math.abs(bank) < riverGap && !nearBridge(row)) continue;
-            const node = { index: nodes.length, x, y, bank, exits: [] };
-            nodes.push(node);
-            grid[row][column] = node;
-        }
-    }
-
-    function connect(from, to, major, bridge) {
-        if (!to || (Math.sign(from.bank) !== Math.sign(to.bank) && !bridge)) return;
-        const road = { id: roads.length, from, to, major, length: Math.hypot(to.x - from.x, to.y - from.y) };
+    for (const [a, b, major] of data.edges) {
+        const from = mapped[a];
+        const to = mapped[b];
+        if (!from || !to) continue;
+        const length = Math.hypot(to.x - from.x, to.y - from.y);
+        if (!length) continue;
+        const road = { id: roads.length, from, to, major, length };
         roads.push(road);
         from.exits.push({ to, road });
         to.exits.push({ to: from, road });
     }
 
-    for (let row = 0; row < rows; row++) {
-        for (let column = 0; column < columns; column++) {
-            const from = grid[row][column];
-            if (!from) continue;
-            const bridge = nearBridge(row);
-            const east = grid[row][column + 1];
-            const south = grid[row + 1]?.[column];
-            const avenue = row % 6 === 2;
-            const boulevard = column % 8 === 3;
-            if (avenue || bridge || random() > .15) connect(from, east, avenue || bridge, bridge);
-            if (boulevard || random() > .16) connect(from, south, boulevard, false);
-            if (random() > .78) {
-                const direction = (Math.floor(row / 5) + Math.floor(column / 6)) % 2 ? -1 : 1;
-                connect(from, grid[row + 1]?.[column + direction], false, false);
-            }
-        }
-    }
-
     return { nodes, roads, connected: largestComponent(nodes) };
+}
+
+export function chooseEndpoints(connected, width, height, previous) {
+    const marginX = width * .11;
+    const marginY = height * .14;
+    const spacing = Math.min(width, height) * .13;
+    const visible = connected.filter(({ x, y }) =>
+        x >= marginX && x <= width - marginX && y >= marginY && y <= height - marginY);
+    const candidates = visible.length >= 2 ? visible : connected;
+    const awayFrom = ({ x, y }, point) => !point || Math.hypot(x - point.x * width, y - point.y * height) >= spacing;
+    const pick = choices => choices[Math.floor(Math.random() * choices.length)];
+    const starts = candidates.filter(node => awayFrom(node, previous?.start));
+    const start = pick(starts);
+    if (!start) return null;
+
+    const goals = candidates.filter(node => node !== start && awayFrom(node, previous?.goal));
+    const far = goals.filter(node => Math.hypot(node.x - start.x, node.y - start.y) >= .42 * Math.max(width, height));
+    const goal = far.length ? pick(far) : goals.reduce((best, node) =>
+        !best || Math.hypot(node.x - start.x, node.y - start.y) > Math.hypot(best.x - start.x, best.y - start.y) ? node : best, null);
+    return goal ? { start, goal } : null;
 }
 
 export function shortestRoute(nodes, start, goal) {
@@ -93,9 +76,8 @@ export function shortestRoute(nodes, start, goal) {
     const explored = [];
     const seenRoads = new Set();
 
-    // A scaled straight-line estimate is a lower bound on road distance.
-    // It keeps A* optimal while showing a wider band of streets as it searches.
-    for (const node of nodes) estimate[node.index] = .80 * Math.hypot(goal.x - node.x, goal.y - node.y);
+    // A scaled straight-line estimate stays below the actual road distance.
+    for (const node of nodes) estimate[node.index] = .75 * Math.hypot(goal.x - node.x, goal.y - node.y);
     cost[start.index] = 0;
 
     while (open.size) {

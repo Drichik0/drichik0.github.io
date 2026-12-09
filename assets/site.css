@@ -43,6 +43,8 @@ body::before {
   mask-image: linear-gradient(#000 0%, transparent 85%);
 }
 .path-background { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; pointer-events: none; }
+.map-credit { position: fixed; right: .45rem; bottom: .3rem; z-index: 2; padding: .12rem .38rem; border-radius: 4px; background: #101219ef; color: var(--muted); font-size: .68rem; }
+.map-credit:hover { color: var(--accent); }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 p { margin: 0 0 1rem; }

@@ -37,7 +37,7 @@
     "imageCaption": "Milestone plan from our final project documentation.",
     "summary": "I managed a seven-person team building an e-commerce data warehouse. We defined reporting measures for revenue, repeat purchases, and merchant fulfillment, then checked what the available data could support.",
     "tags": ["Delivery planning", "KPI requirements", "Data quality"],
-    "links": [{ "label": "Read the 7-page case study", "path": "assets/documents/shopzada-case-study.pdf", "type": "pdf", "heading": "Full ShopZada case study", "description": "Delivery timeline, KPI-to-data mapping, and data-quality checks." }],
+    "links": [{ "label": "Read the 9-page case study", "path": "assets/documents/shopzada-case-study.pdf?v=dashboards", "type": "pdf", "heading": "Full ShopZada case study", "description": "System screenshots, delivery timeline, and reporting requirements." }],
     "facts": [
       { "label": "My role", "value": "Project Manager" },
       { "label": "Team", "value": "Seven students" },
@@ -48,7 +48,7 @@
       { "title": "Turning business questions into KPIs", "text": "I worked with our BI developer to refine three questions about revenue drivers, repeat purchases, and merchant fulfillment. We identified the measures and source tables each question needed. That gave the dashboard plan a purpose for each chart and helped us decide what to check in the warehouse design." },
       { "title": "What the fulfillment data could support", "text": "I helped review the warehouse model with our Data Architect. For merchant fulfillment, the available data supported delivery-delay reporting. To calculate cancellation and return rates, the team would need explicit status data and a way to connect it to orders. That gave us a concrete data requirement for expanding the report." },
       { "title": "Writing data-quality test cases", "text": "I wrote test cases and created synthetic inputs for missing values, duplicate records, and changes to source columns. One case specified what the pipeline should report when an input column was renamed." },
-      { "title": "What the team built", "text": "We built a pipeline that ingested source files, checked data quality, and loaded fact and dimension tables into PostgreSQL. Airflow coordinated the workflow. We prepared SQL queries and dashboard mockups for the revenue, customer, and fulfillment questions." },
+      { "title": "What the team built", "text": "We built a pipeline that ingested source files, checked data quality, and loaded fact and dimension tables into PostgreSQL. Airflow coordinated the workflow. We demonstrated Metabase dashboards for revenue, customer behavior, and merchant fulfillment." },
       { "title": "What I’d bring to a BA role", "text": "For each requested measure, I’d agree on its definition, confirm the source captures the events it counts, and write an acceptance check before dashboard development. For return rate, that means deciding which orders count, where we record returns, and how to verify the rate against a sample." }
     ]
   },

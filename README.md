@@ -12,3 +12,5 @@ This is a static HTML, CSS, and JavaScript site for GitHub Pages. The site build
 To preview locally, run `python -m http.server 8080` in the repository and open `http://localhost:8080/`. Edit shared styles in `assets/site.css` and interactions in `assets/site.js`.
 
 Space Grotesk is distributed under the SIL Open Font License in `assets/fonts/`.
+
+The background animation uses a simplified extract of Manila-area roads in `assets/manila-roads.json`. The map data is © OpenStreetMap contributors and is distributed under the [Open Database License](https://www.openstreetmap.org/copyright). The extract includes its source date and bounding box.
