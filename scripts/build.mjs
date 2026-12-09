@@ -9,8 +9,8 @@ const profile = 'https://github.com/Drichik0';
 const linkedin = 'https://www.linkedin.com/in/paul-aldrich-pimentel/';
 const email = 'pdrich24pimentel@gmail.com';
 const areas = [
-    { slug: 'business-analysis-quality-assurance', title: 'Business Analysis & Quality Assurance', nav: 'Business Analysis', description: 'Stakeholder needs, requirements, and what I tested.' },
-    { slug: 'software-development', title: 'Software Development', nav: 'Development', description: 'Apps, programs, and notebooks I’ve built.' },
+    { slug: 'business-analysis-quality-assurance', title: 'Case Studies & Artifacts', description: 'Project write-ups, process maps, delivery plans, and examples of how I tested requirements.' },
+    { slug: 'software-development', title: 'Apps & Tools', description: 'Apps, programs, and notebooks I’ve built.' },
 ];
 const escape = (value = '') => value.replace(/[&<>"']/g, char => ({
     '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
@@ -19,7 +19,7 @@ const pathOf = project => `${project.area}/${project.slug}/`;
 
 function layout({ title, description, body, prefix = '', path = '', current = '', image }) {
     const about = prefix ? `${prefix}#about` : '#about';
-    const nav = areas.map(area => `<a href="${prefix}${area.slug}/"${current === area.slug ? ' aria-current="page"' : ''}>${escape(area.nav)}</a>`).join('');
+    const nav = areas.map(area => `<a href="${prefix}${area.slug}/"${current === area.slug ? ' aria-current="page"' : ''}>${escape(area.title)}</a>`).join('');
     return `<!doctype html>
 <html lang="en">
 <head>
@@ -34,7 +34,7 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
   ${image ? `<meta property="og:image" content="${site}${image}">` : ''}
   <link rel="canonical" href="${site}${path}">
   <link rel="icon" href="${prefix}assets/images/pa.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/site.css?v=manila">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=portfolio-nav">
   <script defer src="${prefix}assets/site.js"></script>
   <script type="module" src="${prefix}assets/path-animation.js?v=manila"></script>
   <title>${escape(title)}</title>
@@ -44,7 +44,9 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="frame header-inner">
-      <a class="brand" href="${prefix || './'}" aria-label="Paul Aldrich Pimentel, home"><span class="brand-mark" aria-hidden="true">PA</span><span>Paul Pimentel</span></a>
+      <a class="brand" href="${prefix || './'}" aria-label="Paul Aldrich Pimentel, home">
+        <span class="brand-mark" aria-hidden="true"><span class="home-icon"></span></span><span>Paul Pimentel</span>
+      </a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" hidden>Menu<span aria-hidden="true"></span></button>
       <nav id="main-nav" aria-label="Main navigation">
         ${nav}<a href="${about}">About</a>
@@ -53,8 +55,15 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
     </div>
   </header>
   <main id="main">${body}</main>
-  <footer class="site-footer"><div class="frame footer-inner"><span>Paul Aldrich Pimentel</span><div class="footer-profiles"><a href="${profile}">GitHub profile</a><a href="${linkedin}">LinkedIn profile</a></div></div></footer>
-  <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+  <footer class="site-footer">
+    <div class="frame footer-inner">
+      <span>Paul Aldrich Pimentel</span>
+      <div class="footer-links">
+        <a href="${profile}">GitHub</a><a href="${linkedin}">LinkedIn</a>
+        <a class="map-credit" href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
 `;
@@ -76,7 +85,7 @@ function card(project, prefix, heading = 'h3') {
     return `<article class="project-card">
       <a class="media-link" href="${prefix}${pathOf(project)}" tabindex="-1" aria-hidden="true">${preview(project, prefix)}</a>
       <div class="card-content">
-        <p class="label card-label">${escape(project.cardLabel ?? area.nav)}</p>
+        <p class="label card-label">${escape(project.cardLabel ?? area.title)}</p>
         <${heading}><a href="${prefix}${pathOf(project)}">${escape(project.title)}</a></${heading}>
         <p>${escape(project.summary)}</p>
         <ul class="tags" aria-label="Skills">${project.tags.map(tag => `<li>${escape(tag)}</li>`).join('')}</ul>
@@ -87,14 +96,14 @@ function card(project, prefix, heading = 'h3') {
 
 const home = layout({
     title: 'Paul Aldrich Pimentel | Portfolio',
-    description: 'Business analysis, quality assurance, and software development work by Paul Aldrich Pimentel.',
+    description: 'Case studies, project artifacts, and apps by Paul Aldrich Pimentel.',
     image: projects[0].image,
     body: `
   <section class="hero frame">
     <p class="label hero-label">Computer Science at UST</p>
-    <h1>Paul Aldrich <span>Pimentel</span></h1>
-    <p class="hero-role">Business analysis, QA, and software development.</p>
-    <p class="hero-desc">I like figuring out how a workflow should run, checking what happens at the edges, and building tools people can use.</p>
+    <h1>Paul Aldrich Pimentel</h1>
+    <p class="hero-role">Business analysis and project delivery.</p>
+    <p class="hero-desc">I map workflows, turn requirements into test cases, and build tools for learning.</p>
     <div class="actions">
       <a class="button primary" href="#work">Explore my work</a>
     </div>
@@ -130,7 +139,7 @@ for (const area of areas) {
         description: area.description,
         path: `${area.slug}/`, prefix: '../', current: area.slug, image: matching[0]?.image,
         body: `<section class="frame category">
-          <p class="breadcrumb"><a href="../">Portfolio</a><span aria-hidden="true">/</span><span>${escape(area.nav)}</span></p>
+          <p class="breadcrumb"><a href="../">Portfolio</a><span aria-hidden="true">/</span><span>${escape(area.title)}</span></p>
           <h1>${escape(area.title)}</h1>
           <p class="page-description">${escape(area.description)}</p>
           <div class="projects category-projects">${matching.map(project => card(project, '../', 'h2')).join('')}</div>
