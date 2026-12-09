@@ -57,9 +57,12 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .brand { margin-right: auto; display: inline-flex; align-items: center; min-height: 44px; gap: .7rem; font-family: var(--display); font-weight: 700; white-space: nowrap; }
 .brand-mark { display: inline-grid; width: 36px; height: 36px; flex: none; place-items: center; border: 1px solid #546e69; border-radius: 9px; color: var(--accent); background: linear-gradient(145deg, #293e3e, #1a252b); transition: border-color .2s, background .2s; }
 .brand:hover .brand-mark, .brand:focus-visible .brand-mark { border-color: var(--accent); background: #28413e; }
-.home-icon { position: relative; width: 13px; height: 10px; margin-top: 5px; border: 1.5px solid currentColor; border-top: 0; border-radius: 0 0 2px 2px; }
-.home-icon::before { content: ""; position: absolute; left: 50%; top: -6px; width: 10px; height: 10px; border: solid currentColor; border-width: 1.5px 0 0 1.5px; border-radius: 1px 0 0; transform: translateX(-50%) rotate(45deg); }
-.home-icon::after { content: ""; position: absolute; left: 50%; bottom: 0; width: 3px; height: 4px; border-radius: 1px 1px 0 0; background: currentColor; transform: translateX(-50%); }
+.home-icon {
+  width: 18px;
+  height: 18px;
+  background: currentColor;
+  clip-path: polygon(50% 8%, 94% 44%, 94% 92%, 62% 92%, 62% 63%, 38% 63%, 38% 92%, 6% 92%, 6% 44%);
+}
 .site-header nav { display: flex; align-items: center; gap: clamp(.85rem, 2.4vw, 1.8rem); }
 .site-header nav a { color: var(--muted); font-size: .92rem; font-weight: 600; white-space: nowrap; }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--accent); }
@@ -133,7 +136,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outlin
 .tags li { padding: .15rem .5rem; border: 1px solid var(--line); border-radius: 4px; font-size: .78rem; color: #c8cde0; }
 .text-link { color: var(--accent); font-weight: 700; text-decoration: underline; text-decoration-color: #a6f0d880; text-underline-offset: .3em; }
 .text-link:hover { color: #e0fff5; }
-.about { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(120px, .65fr) minmax(0, 1fr); gap: 1.4rem 3rem; }
+.about { padding: 2.5rem 0 4rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(120px, .42fr) minmax(0, 1fr); gap: 1.4rem 3rem; }
 .about p { color: var(--muted); max-width: 56ch; }
 .about-links { display: flex; flex-wrap: wrap; gap: .5rem 1.3rem; overflow-wrap: anywhere; }
 .site-footer { border-top: 1px solid var(--subtle-line); }

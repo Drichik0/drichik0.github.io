@@ -34,7 +34,7 @@ function layout({ title, description, body, prefix = '', path = '', current = ''
   ${image ? `<meta property="og:image" content="${site}${image}">` : ''}
   <link rel="canonical" href="${site}${path}">
   <link rel="icon" href="${prefix}assets/images/pa.png" type="image/png">
-  <link rel="stylesheet" href="${prefix}assets/site.css?v=portfolio-nav">
+  <link rel="stylesheet" href="${prefix}assets/site.css?v=about-home">
   <script defer src="${prefix}assets/site.js"></script>
   <script type="module" src="${prefix}assets/path-animation.js?v=manila"></script>
   <title>${escape(title)}</title>
@@ -118,8 +118,8 @@ const home = layout({
   <section class="frame about" id="about" aria-labelledby="about-title">
     <h2 id="about-title">About me</h2>
     <div>
-      <p>I’m a Computer Science student specializing in Data Science at the University of Santo Tomas. I worked on Business Analysis and Quality Assurance for UST ARCH and built BaybayinGo! as an individual course project.</p>
-      <p>I’m interested in business analysis, software quality assurance, and building small tools that make a task easier to learn or complete.</p>
+      <p>I’m a Computer Science student specializing in Data Science at the University of Santo Tomas. I worked on requirements and QA for UST ARCH. As Project Manager for ShopZada, I coordinated the warehouse build and helped the team define what the reports needed to measure.</p>
+      <p>I also built BaybayinGo! to help learners practice the Baybayin script. I’m interested in business analysis roles where I can clarify requirements, work with data, and help teams verify what they deliver.</p>
       <div class="about-links"><a class="text-link" href="mailto:${email}">${email}</a><a class="text-link" href="${profile}">Find me on GitHub</a><a class="text-link" href="${linkedin}">Connect on LinkedIn</a></div>
     </div>
   </section>`,
